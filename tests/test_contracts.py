@@ -121,7 +121,8 @@ def test_teleoperator_calibration_arguments_parse_against_lerobot() -> None:
 def test_setup_motors_arguments_parse_against_lerobot() -> None:
     config = parse(setup_motors_script.SetupConfig, build(JobKind.MOTOR_SETUP, **ROBOT))
     assert config.robot.port == "/dev/follower"
-    assert config.robot.type in setup_motors_script.COMPATIBLE_DEVICES
+    assert isinstance(config.robot, setup_motors_script.RobotConfig)
+    assert config.teleop is None
 
 
 def test_training_arguments_parse_against_lerobot() -> None:
